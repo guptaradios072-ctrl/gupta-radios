@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gupta Radios | Pro Audio, Stage Lighting, stands, speakers, machines, diphrams, hf⁸ & Electronic Spare Parts</title>
+    <meta name="description" content="Gupta Radios, 72 Itwara Road, Bhopal: professional sound systems, stage and DJ lighting, audio connectors, cables and genuine electronic spare parts. Contact us on WhatsApp for product enquiries.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#09090b">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Gupta Radios | Sound, Lights & Spare Parts">
+    <meta property="og:description" content="Explore professional sound systems, stage lighting and electronic spare parts from Gupta Radios, Bhopal.">
+    <meta property="og:locale" content="en_IN">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#09090b',
+                            surface: '#121216',
+                            card: '#18181f',
+                            accent: '#f59e0b', // Amber/Gold
+                            accentHover: '#d97706',
+                            electric: '#3b82f6', // Electric Blue
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-dark text-zinc-100 font-sans antialiased selection:bg-brand-accent selection:text-brand-dark">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-brand-dark/90 backdrop-blur-md border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-accent to-amber-600 flex items-center justify-center text-brand-dark font-extrabold text-xl shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-wave-square"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white block leading-none">GUPTA <span class="text-brand-accent">RADIOS</span></span>
+                        <span class="text-[11px] uppercase tracking-widest text-zinc-400 font-medium">Sound • Lights • Spares</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+                    <a href="#home" class="hover:text-brand-accent transition-colors">Home</a>
+                    <a href="#categories" class="hover:text-brand-accent transition-colors">Categories</a>
+                    <a href="#catalog" class="hover:text-brand-accent transition-colors">Product Catalog</a>
+                    <a href="#instagram" class="hover:text-pink-400 transition-colors flex items-center gap-1.5"><i class="fa-brands fa-instagram text-pink-500"></i> @guptaradios072</a>
+                    <a href="#about" class="hover:text-brand-accent transition-colors">Why Us</a>
+                    <a href="#contact" class="hover:text-brand-accent transition-colors">Contact</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="https://wa.me/917771019503?text=Hello%20Gupta%20Radios%2C%20I%20would%20like%20to%20inquire%20about%20your%20products." target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs sm:text-sm font-bold transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>77710 19503</span>
+                    </a>
+
+                    <button onclick="toggleInquiryDrawer()" class="relative p-3 rounded-xl bg-zinc-800/80 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 transition-all flex items-center gap-2 text-sm font-semibold">
+                        <i class="fa-solid fa-clipboard-list text-brand-accent"></i>
+                        <span class="hidden sm:inline">Quote List</span>
+                        <span id="quote-badge" class="bg-brand-accent text-brand-dark text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-3 rounded-xl bg-zinc-800 text-zinc-200 hover:bg-zinc-700 focus:outline-none">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-surface border-b border-zinc-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-zinc-800 hover:text-brand-accent">Home</a>
+            <a href="#categories" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-zinc-800 hover:text-brand-accent">Categories</a>
+            <a href="#catalog" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-zinc-800 hover:text-brand-accent">Product Catalog</a>
+            <a href="#instagram" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-pink-400 hover:bg-zinc-800"><i class="fa-brands fa-instagram mr-2"></i>@guptaradios072</a>
+            <a href="https://wa.me/917771019503" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-emerald-400 hover:bg-zinc-800"><i class="fa-brands fa-whatsapp mr-2"></i>WhatsApp: 77710 19503</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-zinc-800 hover:text-brand-accent">Why Us</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-zinc-800 hover:text-brand-accent">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-zinc-800/80">
+        <!-- Ambient Background Glow -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 bg-brand-accent/10 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-brand-electric/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Text -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-amber-500/40 text-xs font-bold text-brand-accent">
+                            <i class="fa-solid fa-award"></i>
+                            Authorized Distributor: PIXOMOTION
+                        </div>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-blue-500/40 text-xs font-bold text-blue-400">
+                            <i class="fa-solid fa-certificate"></i>
+                            Authorized Dealer: ZENITH LIGHTS
+                        </div>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
+                        Powering Events with <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-amber-300">Pure Sound</span> & <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Dynamic Lights</span>.
+                    </h1>
+                    <p class="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Welcome to <strong class="text-zinc-200">Gupta Radios</strong>. Authorized Distributor for <strong class="text-amber-300">Pixomotion</strong> & Authorized Dealer for <strong class="text-blue-300">Zenith Lights</strong>. We supply Ahuja, Studiomaster, Beta, Big Dipper, Buisen, <strong class="text-zinc-200">GR Brand Flood Lights & GR Audio Connectors</strong>, Series Lamps, HBL & Exide SMF batteries, Sharpy lamps, ignitors, and SMPS power supplies.
+                    </p>
+                    <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
+                        <a href="#catalog" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-brand-dark font-bold text-base transition-all shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2">
+                            <span>Explore Products</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="https://wa.me/917771019503?text=Hello%20Gupta%20Radios%2C%20I%20want%20to%20place%20an%20order%20/%20ask%20for%20rates." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base transition-all shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>WhatsApp: 77710 19503</span>
+                        </a>
+                        <a href="https://www.instagram.com/guptaradios072/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-700 hover:border-pink-500/50 font-semibold text-base transition-all flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-instagram text-pink-500 text-lg"></i>
+                            <span>@guptaradios072</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-10 mt-10 border-t border-zinc-800/80 text-center lg:text-left">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">500+</p>
+                            <p class="text-xs sm:text-sm text-zinc-400">Audio & Light Models</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">100%</p>
+                            <p class="text-xs sm:text-sm text-zinc-400">Genuine Spare Parts</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">25+ Yrs</p>
+                            <p class="text-xs sm:text-sm text-zinc-400">Industry Trust</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl bg-brand-card border border-zinc-800 p-4 sm:p-6 shadow-2xl">
+                        <div class="relative rounded-xl overflow-hidden aspect-[4/3] bg-zinc-900">
+                            <img 
+                                src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x600/18181f/f59e0b?text=Gupta+Radios+Sound+%26+Stage+Lights';"
+                                alt="Pro Audio and Stage Sharpy Beam Lighting Setup" 
+                                class="w-full h-full object-cover"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                                <div>
+                                    <span class="px-2.5 py-1 rounded-md bg-brand-accent text-brand-dark text-xs font-bold uppercase">Featured Setup</span>
+                                    <h3 class="text-white font-bold text-lg mt-1">Pro DJ & Stage Rigging</h3>
+                                </div>
+                                <a href="#catalog" class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md hover:bg-brand-accent hover:text-brand-dark text-white flex items-center justify-center transition-colors">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Quick Mini Highlights -->
+                        <div class="grid grid-cols-3 gap-3 mt-4">
+                            <div class="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 text-center">
+                                <i class="fa-solid fa-volume-high text-brand-accent text-lg mb-1"></i>
+                                <p class="text-xs font-semibold text-zinc-200">PA & DJ Sound</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 text-center">
+                                <i class="fa-solid fa-lightbulb text-blue-400 text-lg mb-1"></i>
+                                <p class="text-xs font-semibold text-zinc-200">DMX & LED Lights</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 text-center">
+                                <i class="fa-solid fa-microchip text-emerald-400 text-lg mb-1"></i>
+                                <p class="text-xs font-semibold text-zinc-200">OEM Spares</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Divisions / Categories Section -->
+    <section id="categories" class="py-16 sm:py-24 bg-brand-surface border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Our Core Departments</h2>
+                <p class="text-zinc-400 text-sm sm:text-base">Whether you are setting up a concert stage, upgrading a temple/school PA system, or repairing audio gear, we stock complete solutions.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Category 1: Sound Products -->
+                <div class="group rounded-2xl bg-brand-card border border-zinc-800 hover:border-brand-accent/60 p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-brand-accent text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-speaker-deck fa-volume-high"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Sound & PA Systems</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+                            High-output dual bass cabinets, line arrays, power amplifiers, digital audio mixers, wireless UHF microphones, and horn units for indoor & outdoor events.
+                        </p>
+                        <ul class="space-y-2 text-xs text-zinc-300 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-accent"></i> DJ Tops, Subwoofers & Line Arrays</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-accent"></i> Class-D & Toroidal Power Amplifiers</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-accent"></i> Studio & Live Sound Mixers</li>
+                        </ul>
+                    </div>
+                    <button onclick="filterAndScroll('sound')" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-brand-accent hover:text-brand-dark text-zinc-200 font-semibold text-sm transition-colors">
+                        Browse Sound Gear
+                    </button>
+                </div>
+
+                <!-- Category 2: Stage & Decorative Lights -->
+                <div class="group rounded-2xl bg-brand-card border border-zinc-800 hover:border-blue-500/60 p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Stage & DJ Lighting</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+                            Transform any venue with high-lumen LED par cans, sharp moving-head beam lights, DMX 512 controllers, laser projectors, and fog/haze machines.
+                        </p>
+                        <ul class="space-y-2 text-xs text-zinc-300 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> RGBW LED Par Lights & Wash Bars</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> 7R / 10R Sharpy Moving Heads</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> DMX Controllers & Smoke Machines</li>
+                        </ul>
+                    </div>
+                    <button onclick="filterAndScroll('lights')" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-blue-500 hover:text-white text-zinc-200 font-semibold text-sm transition-colors">
+                        Browse Stage Lights
+                    </button>
+                </div>
+
+                <!-- Category 3: Spare Parts & Accessories -->
+                <div class="group rounded-2xl bg-brand-card border border-zinc-800 hover:border-emerald-500/60 p-7 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Spare Parts & Cables</h3>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+                            Complete technician inventory: copper voice coils, speaker paper cones, HF diaphragms, crossover networks, Speakon/XLR connectors, and amplifier ICs.
+                        </p>
+                        <ul class="space-y-2 text-xs text-zinc-300 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Speaker Cones, Spiders & Voice Coils</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> HF Titanium Diaphragms & Crossovers</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> OFC Speaker Wires, XLR & Jack Pins</li>
+                        </ul>
+                    </div>
+                    <button onclick="filterAndScroll('spares')" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-emerald-500 hover:text-brand-dark text-zinc-200 font-semibold text-sm transition-colors">
+                        Browse Spare Parts
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Product Catalog Section -->
+    <section id="catalog" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-brand-accent text-xs font-bold uppercase tracking-wider">Inventory Showcase</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Featured Products & Spares</h2>
+                </div>
+
+                <!-- Search & Filter Controls -->
+                <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+                    <div class="relative flex-grow sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-sm"></i>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            oninput="renderProducts()"
+                            placeholder="Search amps, par lights, coils..." 
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-brand-card border border-zinc-700 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-brand-accent"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="flex flex-wrap gap-2 mb-8" id="category-tabs">
+                <button onclick="setCategory('all')" data-cat="all" class="cat-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-accent text-brand-dark transition-all">
+                    All Items
+                </button>
+                <button onclick="setCategory('sound')" data-cat="sound" class="cat-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-card text-zinc-300 border border-zinc-800 hover:border-zinc-600 transition-all">
+                    <i class="fa-solid fa-volume-high mr-1.5 text-brand-accent"></i> Sound Systems
+                </button>
+                <button onclick="setCategory('lights')" data-cat="lights" class="cat-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-card text-zinc-300 border border-zinc-800 hover:border-zinc-600 transition-all">
+                    <i class="fa-solid fa-lightbulb mr-1.5 text-blue-400"></i> Stage Lights
+                </button>
+                <button onclick="setCategory('spares')" data-cat="spares" class="cat-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-card text-zinc-300 border border-zinc-800 hover:border-zinc-600 transition-all">
+                    <i class="fa-solid fa-microchip mr-1.5 text-emerald-400"></i> Spare Parts
+                </button>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden text-center py-16 bg-brand-card rounded-2xl border border-zinc-800">
+                <i class="fa-solid fa-box-open text-4xl text-zinc-600 mb-3"></i>
+                <h3 class="text-lg font-bold text-white">No matching products found</h3>
+                <p class="text-sm text-zinc-400 mt-1">Try clearing your search or switching categories.</p>
+                <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-xl bg-brand-accent text-brand-dark font-semibold text-sm">Reset Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Reels & Latest Arrivals Showcase (@guptaradios072) -->
+    <section id="instagram" class="py-16 sm:py-20 bg-gradient-to-b from-brand-dark to-brand-surface border-t border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-brand-card border border-zinc-800 p-6 sm:p-10 relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-pink-500/10 blur-[100px] rounded-full pointer-events-none"></div>
+                
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10 relative z-10">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-400 text-xs font-bold mb-3">
+                            <i class="fa-brands fa-instagram"></i>
+                            <span>OFFICIAL INSTAGRAM FEED</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Latest Sound Tests & Stock on <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-rose-400 to-amber-400">@guptaradios072</span></h2>
+                        <p class="text-sm text-zinc-400 mt-2 max-w-2xl">
+                            Watch live bass check reels, stage beam light demos, and fresh spare-part unboxings straight from our showroom at 72, Itwara Road, Bhopal.
+                        </p>
+                    </div>
+                    <a href="https://www.instagram.com/guptaradios072/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-6 py-3.5 rounded-xl bg-gradient-to-r from-pink-600 to-amber-500 hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-pink-500/20 flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                        <span>Follow @guptaradios072</span>
+                    </a>
+                </div>
+
+                <!-- Highlight Cards Linking to Instagram -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 relative z-10">
+                    <a href="https://www.instagram.com/guptaradios072/" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 overflow-hidden transition-all">
+                        <div class="relative aspect-square overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=500&q=80" onerror="this.onerror=null;this.src='https://placehold.co/500x500/18181f/ec4899?text=Live+DJ+Sound+Check';" alt="Live DJ Sound Check" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                            <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 backdrop-blur-md text-white flex items-center justify-center text-xs"><i class="fa-solid fa-play"></i></span>
+                            <div class="absolute bottom-3 left-3 right-3">
+                                <p class="text-xs font-bold text-white">Dual 18" Bass Punch Test</p>
+                                <p class="text-[11px] text-zinc-300">Watch Reel on Instagram &rarr;</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.instagram.com/guptaradios072/" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 overflow-hidden transition-all">
+                        <div class="relative aspect-square overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=500&q=80" onerror="this.onerror=null;this.src='https://placehold.co/500x500/18181f/3b82f6?text=Sharpy+Beam+Show';" alt="Sharpy Beam Show" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                            <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 backdrop-blur-md text-white flex items-center justify-center text-xs"><i class="fa-solid fa-play"></i></span>
+                            <div class="absolute bottom-3 left-3 right-3">
+                                <p class="text-xs font-bold text-white">Sharpy & LED Par Truss Setup</p>
+                                <p class="text-[11px] text-zinc-300">Watch Reel on Instagram &rarr;</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.instagram.com/guptaradios072/" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 overflow-hidden transition-all">
+                        <div class="relative aspect-square overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=500&q=80" onerror="this.onerror=null;this.src='https://placehold.co/500x500/18181f/f59e0b?text=PA+Amplifiers+%26+Mixers';" alt="PA Amplifiers and Mixers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                            <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 backdrop-blur-md text-white flex items-center justify-center text-xs"><i class="fa-solid fa-images"></i></span>
+                            <div class="absolute bottom-3 left-3 right-3">
+                                <p class="text-xs font-bold text-white">New Amplifier & Mixer Arrivals</p>
+                                <p class="text-[11px] text-zinc-300">View Post on Instagram &rarr;</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.instagram.com/guptaradios072/" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 overflow-hidden transition-all">
+                        <div class="relative aspect-square overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1588508065123-287b28e013da?auto=format&fit=crop&w=500&q=80" onerror="this.onerror=null;this.src='https://placehold.co/500x500/18181f/10b981?text=Speaker+Recone+Spares';" alt="Speaker Recone Spares" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                            <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 backdrop-blur-md text-white flex items-center justify-center text-xs"><i class="fa-solid fa-images"></i></span>
+                            <div class="absolute bottom-3 left-3 right-3">
+                                <p class="text-xs font-bold text-white">Original Voice Coils & Diaphragms</p>
+                                <p class="text-[11px] text-zinc-300">View Post on Instagram &rarr;</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Gupta Radios -->
+    <section id="about" class="py-16 sm:py-24 bg-brand-surface border-y border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-brand-accent text-xs font-bold uppercase tracking-wider">Why Choose Us</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-6">Built for Sound Engineers, DJs & Technicians</h2>
+                    <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-8">
+                        At Gupta Radios, we don't just sell boxes—we understand acoustics, wattage matching, DMX programming, and circuit-level repairs. Whether you need a single replacement diaphragm or a full wedding DJ sound-and-light package, our team ensures peak reliability.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="p-4 rounded-xl bg-brand-card border border-zinc-800">
+                            <i class="fa-solid fa-certificate text-brand-accent text-xl mb-2"></i>
+                            <h4 class="font-bold text-white text-sm">100% Original Components</h4>
+                            <p class="text-xs text-zinc-400 mt-1">Direct sourcing of genuine voice coils, transistors, and branded audio gear.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-brand-card border border-zinc-800">
+                            <i class="fa-solid fa-tags text-blue-400 text-xl mb-2"></i>
+                            <h4 class="font-bold text-white text-sm">Wholesale & Retail Rates</h4>
+                            <p class="text-xs text-zinc-400 mt-1">Competitive pricing for sound rental companies, dealers, and individual buyers.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-brand-card border border-zinc-800">
+                            <i class="fa-solid fa-ear-listen text-emerald-400 text-xl mb-2"></i>
+                            <h4 class="font-bold text-white text-sm">Live Sound Demo</h4>
+                            <p class="text-xs text-zinc-400 mt-1">Test speakers, amplifiers, and lighting effects in-store before you purchase.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-brand-card border border-zinc-800">
+                            <i class="fa-solid fa-headset text-purple-400 text-xl mb-2"></i>
+                            <h4 class="font-bold text-white text-sm">Expert Technical Advice</h4>
+                            <p class="text-xs text-zinc-400 mt-1">Guidance on impedance matching, crossover tuning, and spare compatibility.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Repair & Spare Parts Highlight -->
+                <div class="rounded-2xl bg-gradient-to-br from-zinc-900 to-brand-card border border-zinc-800 p-6 sm:p-8">
+                    <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-wrench text-brand-accent"></i>
+                        <span>Quick Spare Parts & Bulk Order Desk</span>
+                    </h3>
+                    <p class="text-sm text-zinc-400 mb-6">
+                        Looking for a specific speaker recone kit, amplifier board, or DMX cable lot? Send us your requirement list directly and get an instant price quote.
+                    </p>
+                    <form onsubmit="handleQuickForm(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 mb-1">Your Name / Business Name</label>
+                            <input type="text" required placeholder="e.g., Sharma Sound & Lights" class="w-full px-4 py-3 rounded-xl bg-brand-dark border border-zinc-700 text-sm text-white focus:outline-none focus:border-brand-accent">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-zinc-300 mb-1">Phone / WhatsApp Number</label>
+                                <input type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-brand-dark border border-zinc-700 text-sm text-white focus:outline-none focus:border-brand-accent">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-zinc-300 mb-1">Requirement Type</label>
+                                <select class="w-full px-4 py-3 rounded-xl bg-brand-dark border border-zinc-700 text-sm text-white focus:outline-none focus:border-brand-accent">
+                                    <option>Sound Systems / Amplifiers</option>
+                                    <option>Stage & DJ Lights</option>
+                                    <option>Speaker & Electronic Spares</option>
+                                    <option>Complete Event Setup</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 mb-1">Items Needed (Models, Wattage, Qty)</label>
+                            <textarea rows="3" required placeholder="e.g., 4x 18-inch 1000W speaker cones, 2x LED Par 60x3W..." class="w-full px-4 py-3 rounded-xl bg-brand-dark border border-zinc-700 text-sm text-white focus:outline-none focus:border-brand-accent"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-brand-dark font-bold text-sm transition-colors shadow-lg shadow-amber-500/10">
+                            Submit Inquiry to Gupta Radios
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Store Location -->
+    <footer id="contact" class="bg-brand-dark pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-zinc-800">
+                <!-- Col 1: Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-brand-accent flex items-center justify-center text-brand-dark font-extrabold">
+                            <i class="fa-solid fa-wave-square"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">GUPTA <span class="text-brand-accent">RADIOS</span></span>
+                    </div>
+                    <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+                        Your trusted destination for professional sound systems, stage lighting rigs, PA equipment, and genuine electronic spare parts.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="https://wa.me/917771019503" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 7771019503" class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-emerald-500 flex items-center justify-center text-zinc-300 hover:text-emerald-400 transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.instagram.com/guptaradios072/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @guptaradios072" class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-pink-500 flex items-center justify-center text-zinc-300 hover:text-pink-400 transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="tel:+917771019503" aria-label="Call 7771019503" class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-brand-accent flex items-center justify-center text-zinc-300 hover:text-brand-accent transition-colors">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Product Range</h4>
+                    <ul class="space-y-2.5 text-xs text-zinc-400">
+                        <li><a href="#catalog" onclick="setCategory('sound')" class="hover:text-brand-accent transition-colors">DJ Speakers & Subwoofers</a></li>
+                        <li><a href="#catalog" onclick="setCategory('sound')" class="hover:text-brand-accent transition-colors">Power Amplifiers & Mixers</a></li>
+                        <li><a href="#catalog" onclick="setCategory('lights')" class="hover:text-brand-accent transition-colors">LED Par & Moving Head Lights</a></li>
+                        <li><a href="#catalog" onclick="setCategory('spares')" class="hover:text-brand-accent transition-colors">Voice Coils, Cones & Diaphragms</a></li>
+                        <li><a href="#catalog" onclick="setCategory('spares')" class="hover:text-brand-accent transition-colors">Audio Cables & Connectors</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Store Hours -->
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Store Timings</h4>
+                    <ul class="space-y-2.5 text-xs text-zinc-400">
+                        <li class="flex justify-between"><span>Monday – Saturday:</span> <span class="text-zinc-200 font-medium">10:30 AM – 8:30 PM</span></li>
+                        <li class="flex justify-between"><span>Sunday:</span> <span class="text-brand-accent font-medium">11:00 AM – 5:00 PM</span></li>
+                        <li class="pt-2 text-zinc-500">Bulk dispatch & transport booking available daily.</li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Contact Info -->
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Visit Our Showroom</h4>
+                    <ul class="space-y-3 text-xs text-zinc-400">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-brand-accent mt-0.5"></i>
+                            <span>72, Itwara Rd, Near Nai Wali Gali, Azad Market, Peer Gate Area, Bhopal, MP</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-instagram text-pink-400"></i>
+                            <a href="https://www.instagram.com/guptaradios072/" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition-colors">@guptaradios072</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                            <a href="https://wa.me/917771019503" target="_blank" rel="noopener noreferrer" class="text-zinc-200 font-semibold hover:text-emerald-400 transition-colors">+91 77710 19503</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
+                <p>&copy; 2026 Gupta Radios. All Rights Reserved.</p>
+                <p>Sound Systems • Stage Lighting • Genuine Spare Parts</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-Over Quote / Inquiry Drawer -->
+    <div id="inquiry-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleInquiryDrawer()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+        
+        <!-- Drawer Panel -->
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-brand-surface border-l border-zinc-800 flex flex-col shadow-2xl">
+            <div class="p-6 border-b border-zinc-800 flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-white">Your Quote List</h3>
+                    <p class="text-xs text-zinc-400">Select items to request best wholesale/retail pricing</p>
+                </div>
+                <button onclick="toggleInquiryDrawer()" class="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Selected Items List -->
+            <div id="quote-items-container" class="flex-grow overflow-y-auto p-6 space-y-3">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Drawer Footer -->
+            <div class="p-6 border-t border-zinc-800 bg-brand-dark">
+                <div class="flex items-center justify-between text-sm mb-4">
+                    <span class="text-zinc-400">Total Selected Items:</span>
+                    <span id="drawer-total-count" class="font-bold text-white">0</span>
+                </div>
+                <button onclick="sendQuoteToWhatsApp()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm mb-2.5 flex items-center justify-center gap-2 transition-colors shadow-lg shadow-emerald-500/15">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Send List on WhatsApp (77710 19503)</span>
+                </button>
+                <button onclick="copyQuoteToClipboard()" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm mb-2.5 flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copy List to Clipboard</span>
+                </button>
+                <button onclick="submitQuoteList()" class="w-full py-3 rounded-xl bg-brand-accent hover:bg-brand-accentHover text-brand-dark font-bold text-sm transition-colors">
+                    Fill Inquiry Form
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Helper to generate crisp, brand-accurate product visual cards (SVG data-free via canvas/SVG element or clean bespoke graphic badges)
+        // Product Catalog Data tailored for Gupta Radios (@guptaradios072)
+        const products = [
+            // --- SOUND PRODUCTS ---
+            {
+                id: 1,
+                name: "Ahuja PA Amplifiers, Horn Units & Speakers",
+                category: "sound",
+                tag: "Ahuja Official",
+                specs: "Full Ahuja Range • PA Amplifiers (SSA/DXA), Driver Units, Reflex Horns & Column Speakers",
+                image: "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/f59e0b?text=AHUJA+PA+AMPLIFIERS+%26+SPEAKERS",
+                visualType: "speaker"
+            },
+            {
+                id: 2,
+                name: "Studiomaster Mixers & Pro Speakers",
+                category: "sound",
+                tag: "Studiomaster",
+                specs: "Club & Live Audio Mixers, Powered & Passive Speakers, Dual Tops & Subwoofers",
+                image: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/f59e0b?text=STUDIOMASTER+MIXERS+%26+SPEAKERS",
+                visualType: "mixer"
+            },
+            {
+                id: 3,
+                name: "Pixomotion HF Drivers (Authorized Distributor)",
+                category: "sound",
+                tag: "Pixomotion Auth.",
+                specs: "Original Pixomotion High-Frequency Compression Drivers • High Sensitivity & Clear Throw",
+                image: "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/f59e0b?text=PIXOMOTION+HF+DRIVERS",
+                visualType: "hf"
+            },
+            {
+                id: 4,
+                name: "Beta High-Frequency (HF) Compression Drivers",
+                category: "sound",
+                tag: "Beta Audio",
+                specs: "Heavy-Duty Ferrite & Neodymium HF Units for Line Arrays & DJ Top Cabinets",
+                image: "https://images.unsplash.com/photo-1619983081563-430f63602796?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/f59e0b?text=BETA+HF+COMPRESSION+DRIVERS",
+                visualType: "hf"
+            },
+            {
+                id: 5,
+                name: "Dual UHF Wireless Hand Mic & PA Mic Set",
+                category: "sound",
+                tag: "Microphones",
+                specs: "Ahuja & Studiomaster Wired/Wireless Microphones • Anti-Feedback Capsule",
+                image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/f59e0b?text=UHF+WIRELESS+%26+PA+MICS",
+                visualType: "mic"
+            },
+            {
+                id: 21,
+                name: "Pixomotion Pressure Mid Drivers (400W & 450W)",
+                category: "sound",
+                tag: "Pixomotion Auth.",
+                specs: "High-Output Pixomotion Pressure Mid Drivers • 400W & 450W • Available in 8 Ohms & 16 Ohms",
+                image: "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/f59e0b?text=PIXOMOTION+PRESSURE+MID",
+                visualType: "speaker"
+            },
+
+            // --- STAGE & DJ LIGHTS ---
+            {
+                id: 6,
+                name: "Zenith DJ Sharpy, Strobe, Blinder, Mi Bar & Fan Lights",
+                category: "lights",
+                tag: "Zenith Auth. Dealer",
+                specs: "Complete Zenith DJ Lighting Range • DJ Sharpy, Strobe Light, DJ Blinder, Mi Bar & DJ Fan Light",
+                image: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/3b82f6?text=ZENITH+DJ+LIGHTS+RANGE",
+                visualType: "sharpy"
+            },
+            {
+                id: 22,
+                name: "Wireless Pixel Pipe & 12V Neon Pipe Lights",
+                category: "lights",
+                tag: "Pixel & Neon Pipes",
+                specs: "Remote/DMX Wireless LED Tube Pipes & Flexible 12V Neon Pipe Lights for DJ & Event Truss",
+                image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/3b82f6?text=WIRELESS+%26+12V+NEON+PIPES",
+                visualType: "series"
+            },
+            {
+                id: 7,
+                name: "Big Dipper LED Par Light & Blinder (Warm White & Multicolor)",
+                category: "lights",
+                tag: "Big Dipper",
+                specs: "Original Big Dipper Stage Par Lights & COB Audience Blinders • Warm White & RGBW Multicolor",
+                image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/3b82f6?text=BIG+DIPPER+PAR+%26+BLINDER",
+                visualType: "par"
+            },
+            {
+                id: 8,
+                name: "Buisen 60 LED Par Light",
+                category: "lights",
+                tag: "Buisen Lighting",
+                specs: "60 High-Power RGBW LEDs • DMX 512, Master/Slave & Sound Active Modes • Heavy Body",
+                image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/3b82f6?text=BUISEN+60+LED+PAR+LIGHT",
+                visualType: "par"
+            },
+            {
+                id: 9,
+                name: "DMX 512 Light Controller & Fog Machine",
+                category: "lights",
+                tag: "Stage Control",
+                specs: "Pilot 240 / Sunny 512 DMX Consoles & 1500W High-Output DJ Smoke/Fog Machines",
+                image: "https://images.unsplash.com/photo-1571330735066-03aaa9429d89?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/3b82f6?text=DMX+512+CONTROLLER+%26+FOG",
+                visualType: "dmx"
+            },
+            {
+                id: 18,
+                name: "GR Brand LED Flood Lights",
+                category: "lights",
+                tag: "GR Brand",
+                specs: "Heavy-Duty Waterproof Outdoor & Stage Flood Lights • High-Lumen Bright Throw & Long Life",
+                image: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/3b82f6?text=GR+BRAND+LED+FLOOD+LIGHTS",
+                visualType: "flood"
+            },
+            {
+                id: 19,
+                name: "Decorative Series Lights (32 Lamp, 46 Lamp & 68 Lamp)",
+                category: "lights",
+                tag: "Series Lights",
+                specs: "Available in 32 Lamp, 46 Lamp & 68 Lamp Strings • Bright Festive, Wedding & Event Decoration",
+                image: "https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/3b82f6?text=SERIES+32+%2F+46+%2F+68+LAMP",
+                visualType: "series"
+            },
+
+            // --- SPARE PARTS, LAMPS, IGNITORS, SMPS & BATTERIES ---
+            {
+                id: 10,
+                name: "Pixomotion Pressure Mid & HF Diaphragms (400W & 450W)",
+                category: "spares",
+                tag: "Pixomotion Auth.",
+                specs: "400W & 450W • 8 Ohms & 16 Ohms • Both Dual & Single Pin • Out & In/Out Winding Options",
+                image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/10b981?text=PIXOMOTION+400W%2F450W+DIAPHRAGMS",
+                visualType: "diaphragm"
+            },
+            {
+                id: 23,
+                name: "Audiotone Voice Coils & HF Diaphragms",
+                category: "spares",
+                tag: "Audiotone Spares",
+                specs: "Original Audiotone Speaker Voice Coils (In/Out) & Replacement Titanium HF Diaphragms",
+                image: "https://images.unsplash.com/photo-1519508234439-4f23643125c1?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/10b981?text=AUDIOTONE+COILS+%26+DIAPHRAGMS",
+                visualType: "coil"
+            },
+            {
+                id: 24,
+                name: "AG Company Speaker Paper Cones",
+                category: "spares",
+                tag: "AG Paper Cones",
+                specs: "Original AG Company Heavy-Duty Speaker Paper Cones (12\", 15\" & 18\") for Bass & Mid Cabinets",
+                image: "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/10b981?text=AG+COMPANY+PAPER+CONES",
+                visualType: "speaker"
+            },
+            {
+                id: 11,
+                name: "Beta Original HF Diaphragms",
+                category: "spares",
+                tag: "Beta Spares",
+                specs: "Original Titanium & Kapton Diaphragms for All Beta HF Driver Models",
+                image: "https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/10b981?text=BETA+HF+DIAPHRAGMS",
+                visualType: "diaphragm"
+            },
+            {
+                id: 12,
+                name: "Sharpy Moving Head Lamps (230W to 380W)",
+                category: "spares",
+                tag: "Sharpy Lamps",
+                specs: "Available in 230W, 280W, 295W, 300W, 330W, 350W & 380W • High-Lumen Long-Life Bulbs",
+                image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/10b981?text=SHARPY+LAMPS+230W-380W",
+                visualType: "lamp"
+            },
+            {
+                id: 13,
+                name: "Sharpy Lamp Ignitors / Ballasts (230W to 380W)",
+                category: "spares",
+                tag: "Sharpy Ignitors",
+                specs: "Compatible with 230W, 280W, 295W, 300W, 330W, 350W & 380W Sharpy Beam Fixtures",
+                image: "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/10b981?text=SHARPY+IGNITORS+230W-380W",
+                visualType: "circuit"
+            },
+            {
+                id: 14,
+                name: "Sharpy SMPS Power Supplies (380V+36V+12V & 380V+24V+12V)",
+                category: "spares",
+                tag: "Sharpy SMPS",
+                specs: "380+36+12V (400W, 450W, 500W, 600W) & 380+24+12V (400W, 500W, 600W) Heavy Duty SMPS",
+                image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/10b981?text=SHARPY+SMPS+400W-600W",
+                visualType: "smps"
+            },
+            {
+                id: 15,
+                name: "LED Par Light SMPS Power Supplies (180W & 100W)",
+                category: "spares",
+                tag: "Par Light SMPS",
+                specs: "180W (24V & 36V) and 100W (24V & 36V) Constant-Voltage Replacement Power Supplies",
+                image: "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/10b981?text=PAR+LIGHT+SMPS+180W+%26+100W",
+                visualType: "smps"
+            },
+            {
+                id: 16,
+                name: "HBL & Exide SMF Batteries (7Ah, 12Ah, 18Ah, 26Ah)",
+                category: "spares",
+                tag: "SMF Batteries",
+                specs: "Sealed Maintenance-Free 12V Batteries in 7Ah, 12Ah, 18Ah & 26Ah for PA Systems & UPS",
+                image: "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/10b981?text=HBL+%26+EXIDE+SMF+BATTERIES",
+                visualType: "battery"
+            },
+            {
+                id: 17,
+                name: "Speaker Paper Cones, Voice Coils & OFC Cables",
+                category: "spares",
+                tag: "Recone & Wires",
+                specs: "4\" In/Out Copper Voice Coils, 15\"/18\" Speaker Cones, Crossovers & OFC Speaker Wires",
+                image: "https://images.unsplash.com/photo-1519508234439-4f23643125c1?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/10b981?text=SPEAKER+CONES+%26+VOICE+COILS",
+                visualType: "coil"
+            },
+            {
+                id: 20,
+                name: "GR Audio Connectors, Mic Flares & Speakon Plates",
+                category: "spares",
+                tag: "GR Audio & Hardware",
+                specs: "GR XLR Male/Female, PowerCON, P38, RCA, ST Pins, Mic Flares, Speakon Plates & Jigo Sockets",
+                image: "https://images.unsplash.com/photo-1558403194-611308249627?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/10b981?text=GR+CONNECTORS+%26+PLATES",
+                visualType: "connector"
+            },
+            {
+                id: 26,
+                name: "Mike Wire (2-Core Shielded Microphone Cable)",
+                category: "spares",
+                tag: "Mike Wire",
+                specs: "Low-Noise Braided Copper Shielded Mike Wire • Full Coils & Cut Lengths for Balanced XLR & Stage Mics",
+                image: "https://images.unsplash.com/photo-1558403194-611308249627?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/10b981?text=SHIELDED+MIKE+WIRE+ROLLS",
+                visualType: "cable"
+            },
+            {
+                id: 27,
+                name: "Heavy-Duty Speaker Wire (OFC Copper Audio Cable)",
+                category: "spares",
+                tag: "Speaker Wire",
+                specs: "Pure Copper 2-Core & 4-Core Heavy Gauge Speaker Wires (1.5mm, 2.5mm, 4mm) for Subwoofers & Line Arrays",
+                image: "https://images.unsplash.com/photo-1558403194-611308249627?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/10b981?text=HEAVY+DUTY+SPEAKER+WIRE",
+                visualType: "cable"
+            },
+            {
+                id: 25,
+                name: "Electronic Components, Transformers, Multimeters & Adhesives",
+                category: "spares",
+                tag: "Electronics & Tools",
+                specs: "Resistances, ICs, Transistors, Adapters, Transformers, Digital Multimeters, Remotes, Zorrik, Bondtite & Bond Grip",
+                image: "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=600&q=80",
+                fallback: "https://placehold.co/600x400/121216/10b981?text=ICS+TRANSISTORS+MULTIMETERS",
+                visualType: "circuit"
+            }
+        ];
+
+        // Custom SVG Technical Product Overlay Illustrations so every item looks authentic & recognizable
+        function getProductGraphicOverlay(type) {
+            const visuals = {
+                speaker: `<svg class="w-12 h-12 text-amber-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="14" y="6" width="36" height="52" rx="4"/><circle cx="32" cy="20" r="5"/><circle cx="32" cy="41" r="11"/><circle cx="32" cy="41" r="4"/></svg>`,
+                mixer: `<svg class="w-12 h-12 text-amber-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="12" width="52" height="40" rx="4"/><line x1="18" y1="20" x2="18" y2="44"/><line x1="32" y1="20" x2="32" y2="44"/><line x1="46" y1="20" x2="46" y2="44"/><rect x="14" y="26" width="8" height="5" rx="1" fill="currentColor"/><rect x="28" y="34" width="8" height="5" rx="1" fill="currentColor"/><rect x="42" y="22" width="8" height="5" rx="1" fill="currentColor"/></svg>`,
+                hf: `<svg class="w-12 h-12 text-amber-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="9"/><path d="M12 32h8M44 32h8M32 12v8M32 44v8"/></svg>`,
+                mic: `<svg class="w-12 h-12 text-amber-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="25" y="10" width="14" height="24" rx="7"/><path d="M18 28a14 14 0 0 0 28 0"/><line x1="32" y1="42" x2="32" y2="54"/><line x1="22" y1="54" x2="42" y2="54"/></svg>`,
+                sharpy: `<svg class="w-12 h-12 text-blue-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 54h28v-6H18z"/><path d="M22 48V30a10 10 0 0 1 20 0v18"/><circle cx="32" cy="28" r="7"/><path d="M25 14L14 4M39 14L50 4M32 12V3"/></svg>`,
+                par: `<svg class="w-12 h-12 text-blue-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="4" fill="currentColor"/><circle cx="32" cy="21" r="2.5" fill="currentColor"/><circle cx="32" cy="43" r="2.5" fill="currentColor"/><circle cx="21" cy="32" r="2.5" fill="currentColor"/><circle cx="43" cy="32" r="2.5" fill="currentColor"/><path d="M10 24v16M54 24v16"/></svg>`,
+                dmx: `<svg class="w-12 h-12 text-blue-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="16" width="52" height="32" rx="4"/><line x1="16" y1="24" x2="16" y2="40"/><line x1="26" y1="24" x2="26" y2="40"/><line x1="36" y1="24" x2="36" y2="40"/><circle cx="48" cy="28" r="3"/><circle cx="48" cy="38" r="3"/></svg>`,
+                flood: `<svg class="w-12 h-12 text-blue-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="10" y="14" width="44" height="28" rx="3"/><rect x="16" y="20" width="32" height="16" rx="1"/><path d="M16 42l-4 10h40l-4-10"/></svg>`,
+                series: `<svg class="w-12 h-12 text-blue-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 22c14 10 38 10 52 0"/><circle cx="16" cy="27" r="3" fill="currentColor"/><circle cx="32" cy="30" r="3" fill="currentColor"/><circle cx="48" cy="27" r="3" fill="currentColor"/><path d="M16 30v8M32 33v8M48 30v8"/></svg>`,
+                diaphragm: `<svg class="w-12 h-12 text-emerald-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="32" cy="32" r="16"/><circle cx="32" cy="32" r="8"/><path d="M48 28h10v8H48"/></svg>`,
+                lamp: `<svg class="w-12 h-12 text-emerald-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 14h20l-4 24H26L22 14z"/><rect x="26" y="38" width="12" height="8" rx="1"/><line x1="29" y1="46" x2="29" y2="54"/><line x1="35" y1="46" x2="35" y2="54"/></svg>`,
+                circuit: `<svg class="w-12 h-12 text-emerald-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="14" y="16" width="36" height="32" rx="3"/><path d="M6 24h8M6 40h8M50 24h8M50 40h8"/><circle cx="32" cy="32" r="6"/></svg>`,
+                smps: `<svg class="w-12 h-12 text-emerald-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="8" y="16" width="48" height="32" rx="3"/><line x1="16" y1="24" x2="36" y2="24"/><line x1="16" y1="32" x2="36" y2="32"/><line x1="16" y1="40" x2="36" y2="40"/><circle cx="46" cy="32" r="6"/></svg>`,
+                battery: `<svg class="w-12 h-12 text-emerald-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="10" y="18" width="44" height="32" rx="3"/><rect x="16" y="12" width="8" height="6"/><rect x="40" y="12" width="8" height="6"/><line x1="20" y1="30" x2="20" y2="38"/><line x1="16" y1="34" x2="24" y2="34"/><line x1="40" y1="34" x2="48" y2="34"/></svg>`,
+                coil: `<svg class="w-12 h-12 text-emerald-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><ellipse cx="32" cy="18" rx="16" ry="6"/><path d="M16 18v28c0 3.3 7.2 6 16 6s16-2.7 16-6V18"/><path d="M16 27c0 3.3 7.2 6 16 6s16-2.7 16-6M16 36c0 3.3 7.2 6 16 6s16-2.7 16-6"/></svg>`,
+                connector: `<svg class="w-12 h-12 text-emerald-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="20" y="18" width="24" height="28" rx="3"/><line x1="26" y1="10" x2="26" y2="18"/><line x1="32" y1="8" x2="32" y2="18"/><line x1="38" y1="10" x2="38" y2="18"/><path d="M27 46v10h10V46"/></svg>`,
+                cable: `<svg class="w-12 h-12 text-emerald-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="10"/><path d="M46 44l10 8M42 48l10 8"/></svg>`
+            };
+            return visuals[type] || visuals.speaker;
+        }
+
+        let activeCategory = 'all';
+        let quoteList = [];
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateQuoteUI();
+        });
+
+        // Category Switching
+        function setCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-accent text-brand-dark transition-all";
+                } else {
+                    btn.className = "cat-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-card text-zinc-300 border border-zinc-800 hover:border-zinc-600 transition-all";
+                }
+            });
+            renderProducts();
+        }
+
+        function filterAndScroll(cat) {
+            setCategory(cat);
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            setCategory('all');
+        }
+
+        // Render Product Cards
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+
+            const filtered = products.filter(item => {
+                const matchesCat = activeCategory === 'all' || item.category === activeCategory;
+                const matchesSearch = item.name.toLowerCase().includes(query) || 
+                                      item.specs.toLowerCase().includes(query) ||
+                                      item.tag.toLowerCase().includes(query);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => {
+                const badgeColor = item.category === 'sound' 
+                    ? 'bg-amber-500/15 text-brand-accent border-amber-500/30' 
+                    : item.category === 'lights' 
+                        ? 'bg-blue-500/15 text-blue-400 border-blue-500/30' 
+                        : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+
+                const gradientTint = item.category === 'sound'
+                    ? 'from-amber-950/80 via-zinc-900/75 to-brand-card'
+                    : item.category === 'lights'
+                        ? 'from-blue-950/80 via-zinc-900/75 to-brand-card'
+                        : 'from-emerald-950/80 via-zinc-900/75 to-brand-card';
+
+                const isAdded = quoteList.some(q => q.id === item.id);
+
+                return `
+                    <div class="rounded-2xl bg-brand-card border border-zinc-800 hover:border-zinc-600 overflow-hidden flex flex-col justify-between transition-all group">
+                        <div>
+                            <div class="relative aspect-[16/10] bg-zinc-900 overflow-hidden">
+                                <img 
+                                    src="${item.image}" 
+                                    onerror="this.onerror=null;this.src='${item.fallback}';"
+                                    alt="${item.name}" 
+                                    class="w-full h-full object-cover opacity-45 group-hover:scale-105 transition-transform duration-300"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t ${gradientTint}"></div>
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold border backdrop-blur-md ${badgeColor}">
+                                    ${item.tag}
+                                </span>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center p-4 pt-8 text-center pointer-events-none">
+                                    <div class="p-2.5 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-sm mb-2 shadow-lg">
+                                        ${getProductGraphicOverlay(item.visualType)}
+                                    </div>
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-white/90 drop-shadow px-2 line-clamp-1">${item.tag}</span>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-bold text-white text-base leading-snug mb-2">${item.name}</h3>
+                                <p class="text-xs text-zinc-400 leading-relaxed">${item.specs}</p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-2">
+                            <button 
+                                onclick="addToQuote(${item.id})" 
+                                class="w-full py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all ${
+                                    isAdded 
+                                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' 
+                                    : 'bg-zinc-800 hover:bg-brand-accent hover:text-brand-dark text-zinc-200'
+                                }"
+                            >
+                                <i class="fa-solid ${isAdded ? 'fa-check' : 'fa-plus'}"></i>
+                                <span>${isAdded ? 'Added to Quote List' : 'Add to Quote List'}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Quote List Management
+        function addToQuote(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = quoteList.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+                showToast(`Increased quantity for ${product.name}`);
+            } else {
+                quoteList.push({ ...product, qty: 1 });
+                showToast(`Added "${product.name}" to your quote list`);
+            }
+            updateQuoteUI();
+            renderProducts();
+        }
+
+        function updateQty(productId, delta) {
+            const index = quoteList.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            quoteList[index].qty += delta;
+            if (quoteList[index].qty <= 0) {
+                quoteList.splice(index, 1);
+            }
+            updateQuoteUI();
+            renderProducts();
+        }
+
+        function updateQuoteUI() {
+            const totalItems = quoteList.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('quote-badge').textContent = totalItems;
+            document.getElementById('drawer-total-count').textContent = totalItems;
+
+            const container = document.getElementById('quote-items-container');
+            if (quoteList.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fa-solid fa-clipboard-question text-4xl text-zinc-700 mb-3"></i>
+                        <p class="text-sm font-semibold text-zinc-300">Your quote list is empty</p>
+                        <p class="text-xs text-zinc-500 mt-1">Browse products and click "Add to Quote List" to build an inquiry.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = quoteList.map(item => `
+                <div class="p-3.5 rounded-xl bg-brand-card border border-zinc-800 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="text-sm font-semibold text-white truncate">${item.name}</p>
+                        <p class="text-[11px] text-zinc-400 truncate">${item.tag}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 flex items-center justify-center text-xs font-bold">-</button>
+                        <span class="text-xs font-bold text-white w-5 text-center">${item.qty}</span>
+                        <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 flex items-center justify-center text-xs font-bold">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Send Quote List directly to Gupta Radios WhatsApp (+91 7771019503)
+        function sendQuoteToWhatsApp() {
+            if (quoteList.length === 0) {
+                showToast("Add items to your quote list first!", "warning");
+                return;
+            }
+            const lines = quoteList.map((item, i) => `${i + 1}. ${item.name} (Qty: ${item.qty})`);
+            const text = `Hello Gupta Radios, I would like a price quote for:\n\n${lines.join('\n')}`;
+            const waUrl = `https://wa.me/917771019503?text=${encodeURIComponent(text)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // Copy Quote List using execCommand fallback for iframe safety
+        function copyQuoteToClipboard() {
+            if (quoteList.length === 0) {
+                showToast("Add items to your quote list first!", "warning");
+                return;
+            }
+            const lines = quoteList.map((item, i) => `${i + 1}. ${item.name} (Qty: ${item.qty})`);
+            const text = `Hello Gupta Radios, I would like a price quote for:\n\n${lines.join('\n')}`;
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                showToast("Quote list copied! Ready to paste on WhatsApp.");
+            } catch (err) {
+                showToast("Unable to copy automatically.", "warning");
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        function submitQuoteList() {
+            if (quoteList.length === 0) {
+                showToast("Please add at least one product first.", "warning");
+                return;
+            }
+            toggleInquiryDrawer();
+            document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+            showToast("Please enter your contact details in the inquiry form to receive your quote.");
+        }
+
+        // Quick Inquiry Form Handler
+        function handleQuickForm(e) {
+            e.preventDefault();
+            const form = e.target;
+            const fields = form.querySelectorAll('input, select, textarea');
+            const name = fields[0]?.value?.trim() || '';
+            const phone = fields[1]?.value?.trim() || '';
+            const requirement = fields[2]?.value?.trim() || '';
+            const items = fields[3]?.value?.trim() || '';
+            const message = `Hello Gupta Radios, I would like a quotation.\\n\\nName: ${name}\\nPhone: ${phone}\\nRequirement: ${requirement}\\nItems needed: ${items}`;
+            const url = `https://wa.me/917771019503?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+            showToast("Your enquiry is ready to send on WhatsApp.");
+        }
+
+        // UI Toggles
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function toggleInquiryDrawer() {
+            const drawer = document.getElementById('inquiry-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        // Custom Toast Notification (No alert())
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderClass = type === 'warning' ? 'border-amber-500/50' : 'border-emerald-500/50';
+            const iconClass = type === 'warning' ? 'fa-circle-exclamation text-brand-accent' : 'fa-circle-check text-emerald-400';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl bg-zinc-900/95 backdrop-blur-md border ${borderClass} text-white text-xs sm:text-sm font-medium shadow-2xl transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${iconClass}"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
